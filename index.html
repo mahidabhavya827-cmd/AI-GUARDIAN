@@ -1,5 +1,8 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Guardian</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#dc3545">
@@ -34,8 +37,6 @@
         
         <button class="btn-sos" onclick="triggerSOS()">🚨 Trigger SOS</button>
         <button class="btn-feature" onclick="shareLocation()">📍 Share Location</button>
-        
-        <!-- Now opens the actual contacts page -->
         <button class="btn-feature" onclick="showScreen('contactsPage')">👨‍👩‍👧 Emergency Contacts</button>
         
         <br><br>
@@ -51,7 +52,6 @@
         <input type="tel" id="contactPhone" placeholder="Phone Number">
         <button class="btn-success" onclick="saveContact()">💾 Save Contact</button>
         
-        <!-- This displays the saved contact dynamic info -->
         <div id="savedContactDisplay" class="contact-box hidden"></div>
 
         <br>
@@ -63,7 +63,6 @@
             navigator.serviceWorker.register('sw.js');
         }
 
-        // Helper function to switch screens smoothly
         function showScreen(screenId) {
             document.getElementById('loginPage').classList.add('hidden');
             document.getElementById('homePage').classList.add('hidden');
@@ -71,7 +70,6 @@
             
             document.getElementById(screenId).classList.remove('hidden');
             
-            // If opening contacts page, load existing saved data automatically
             if (screenId === 'contactsPage') {
                 loadContact();
             }
@@ -107,7 +105,6 @@
             }
         }
 
-        // 💾 Save contact details securely on the device
         function saveContact() {
             let name = document.getElementById('contactName').value;
             let phone = document.getElementById('contactPhone').value;
@@ -122,7 +119,6 @@
             }
         }
 
-        // 🔄 Fetch and show the stored contact details
         function loadContact() {
             let name = localStorage.getItem('emergencyName');
             let phone = localStorage.getItem('emergencyPhone');
