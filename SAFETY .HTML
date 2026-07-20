@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Guardian</title>
+    
+    <!-- Link to the official app configuration -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#dc3545">
+
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f2f5; padding: 20px; text-align: center; }
+        .card { background: white; max-width: 400px; margin: 30px auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .hidden { display: none; }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { width: 95%; padding: 12px; margin: 10px 0; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn-login { background: #007bff; color: white; }
+        .btn-sos { background: #dc3545; color: white; font-size: 20px; padding: 20px; }
+        .btn-feature { background: #6c757d; color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- 🔐 LOGIN PAGE -->
+    <div id="loginPage" class="card">
+        <h2>AI Guardian Login</h2>
+        <input type="email" id="email" placeholder="Enter Email" value="user@safety.com">
+        <input type="password" id="password" placeholder="Enter Password" value="123456">
+        <button class="btn-login" onclick="showHome()">Login</button>
+    </div>
+
+    <!-- 🏠 HOME PAGE -->
+    <div id="homePage" class="card hidden">
+        <h2>AI Guardian Dashboard</h2>
+        
+        <!-- 🚨 Functional SOS Button -->
+        <button class="btn-sos" onclick="triggerSOS()">🚨 Trigger SOS</button>
+        
+        <!-- 📍 Functional Location Share -->
+        <button class="btn-feature" onclick="shareLocation()">📍 Share Location</button>
+        
+        <!-- 👨‍👩‍👧 Emergency Contacts -->
+        <button class="btn-feature" onclick="alert('Contacts management coming soon!')">👨‍👩‍👧 Emergency Contacts</button>
+        
+        <br><br>
+        <a href="#" onclick="showLogin()">Logout</a>
+    </div>
+
+    <script>
+        // 🚀 Register the Service Worker to make it an installable app
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+
+        function showHome() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('homePage').classList.remove('hidden');
+        }
+        
+        function showLogin() {
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+        }
+
+        // 🚨 Activating the SOS feature to make a real emergency phone call
+        function triggerSOS() {
+            if (confirm("Do you want to emergency call 112 right now?")) {
+                window.location.href = "tel:112"; 
+            }
+        }
+
+        // 📍 Activating the Real Location Share Feature
+        function shareLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    let lat = position.coords.latitude;
+                    let lon = position.coords.longitude;
+                    // Generates a real google maps link with your exact live location
+                    let mapsUrl = `https://www.google.com/maps?q=${lat},${lon}`;
+                    
+                    if (navigator.share) {
+                        navigator.share({
+                            title: 'AI Guardian Emergency Location',
+                            text: 'I need help! Here is my live location:',
+                            url: mapsUrl
+                        });
+                    } else {
+                        alert(`Your Location:\nLatitude: ${lat}\nLongitude: ${lon}\n\nLink: ${mapsUrl}`);
+                    }
+                }, function() {
+                    alert("Unable to retrieve location. Please check GPS settings.");
+                });
+            } else {
+                alert("Geolocation is not supported by your browser.");
+            }
+        }
+    </script>
+</body>
+</html>
